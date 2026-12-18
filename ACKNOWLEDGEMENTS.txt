@@ -1,41 +1,20 @@
-Depth-aligned multi-layer distillation from heterogeneous retinal foundation models
-==================================================================================
+Third-party code and model notices
+==================================
 
-Research support and data availability
---------------------------------------
-We thank Seoul National University Bundang Hospital (SNUBH) for supporting
-this research by providing the fundus photographs used for distillation.
-The clinical dataset and image manifest remain confidential to protect
-patient privacy and medical data security.
-
-Pretrained teacher models
--------------------------
-We thank the teams behind the three pretrained retinal encoders. We kept
-their weights frozen and used features from seven intermediate layers and
-three final layers to train the student.
-
-RET-CLIP (ViT-B/16) — Du et al., MICCAI 2024
-https://github.com/sStonemason/RET-CLIP
-
-RETFound (DINOv2 ViT-L/14, MEH) — Zhou et al., Nature Communications 2026
-https://github.com/rmaphoh/RETFound
-
-UrFound (multimodal ViT-B/16) — Yu et al., MICCAI 2024
-https://github.com/yukkai/UrFound
-
-Teacher checkpoints are available from the respective authors under their
-own terms. This repository does not redistribute them.
-
-Code and third-party notices
-----------------------------
-We adapted the student encoder, Transformer projectors and training code
-from DUNE by Sariyildiz et al. (CVPR 2025).
+DUNE — Copyright (C) 2025 NAVER Corporation. All Rights Reserved.
 https://github.com/naver/dune
+The student encoder, projectors and training loop are adapted from DUNE.
+See LICENSE for the non-commercial terms. The complete DUNE notices in
+licenses/DUNE-ACKNOWLEDGEMENTS.txt form part of this notice. None of the
+datasets listed there were used to train or evaluate the retinal student.
 
-The DUNE-derived code is subject to the NAVER non-commercial license in
-LICENSE. The original DUNE notices, including those for DINOv2, DINO,
-MoCo, PyTorch and PyTorch Examples, are incorporated here by reference
-and reproduced in full in licenses/DUNE-ACKNOWLEDGEMENTS.txt. The datasets
-listed there were not used to train or evaluate our retinal student.
+Files bearing Meta's Apache 2.0 notice are covered by licenses/Apache-2.0.txt.
 
-For files carrying Meta's Apache 2.0 notice, see licenses/Apache-2.0.txt.
+Pretrained teachers
+-------------------
+RET-CLIP (Du et al.)     https://github.com/sStonemason/RET-CLIP
+RETFound (Zhou et al.)   https://github.com/rmaphoh/RETFound
+UrFound (Yu et al.)      https://github.com/yukkai/UrFound
+
+Each model is subject to its authors' terms. This repository does not
+redistribute the pretrained weights.

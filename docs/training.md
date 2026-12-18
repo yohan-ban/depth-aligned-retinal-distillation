@@ -20,17 +20,17 @@ The tests run on CPU using synthetic inputs. They check CSV splitting, layer ass
 
 Obtain the original checkpoints from the authors under their respective terms. Store the files under `checkpoints/` or set `TEACHER_DIR`. Only load trusted files because the training and checkpoint utilities use PyTorch deserialization.
 
-| Teacher source | Expected filename | Expected format |
-|:---|:---|:---|
-| [RET-CLIP](https://github.com/sStonemason/RET-CLIP) | `ret-clip.pt` | ViT-B/16 with `module.visual.` keys |
-| [RETFound](https://github.com/rmaphoh/RETFound) | `RETFound_dinov2_meh.pth` | DINOv2 ViT-L/14, `teacher` key with `backbone.` prefix |
-| [UrFound](https://github.com/yukkai/UrFound) | `urfound_mm.pth` | Multimodal ViT-B/16 encoder under `model` |
+| Teacher source | Expected filename | Expected format | Paper |
+|:---|:---|:---|:---|
+| [RET-CLIP](https://github.com/sStonemason/RET-CLIP) | `ret-clip.pt` | ViT-B/16 with `module.visual.` keys | [Du et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/652-Paper1812.html) |
+| [RETFound](https://github.com/rmaphoh/RETFound) | `RETFound_dinov2_meh.pth` | DINOv2 ViT-L/14, `teacher` key with `backbone.` prefix | [Zhou et al., Nature Communications 2026](https://www.nature.com/articles/s41467-026-70077-z) |
+| [UrFound](https://github.com/yukkai/UrFound) | `urfound_mm.pth` | Multimodal ViT-B/16 encoder under `model` | [Yu et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/825-Paper1942.html) |
 
 [Teacher wrappers](../teachers/fundus_teachers.py) read intermediate outputs during the same forward pass as the final features. The 224 × 224 student crop is resized to 256 × 256 for the two patch-16 teachers. All models produce a 16 × 16 patch grid.
 
 ## Image manifest
 
-The [clinical collection used in this study](../README.md#research-support-and-data-availability) and its manifest are confidential. Use your own authorized collection of unlabeled fundus photographs. The [CSV loader](../data/fundus.py) accepts absolute paths or paths relative to the CSV location. The following example uses fictional filenames.
+The clinical dataset and its manifest are confidential. Use your own authorized collection of unlabeled fundus photographs. The [CSV loader](../data/fundus.py) accepts absolute paths or paths relative to the CSV location. The following example uses fictional filenames.
 
 ```csv
 image_path

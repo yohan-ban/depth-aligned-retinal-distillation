@@ -4,7 +4,9 @@
 
 [English](../README.md) · [학습 환경과 데이터 준비](training.md) · [벤치마크별 결과](results.md) · [실험 설정](../recipes.py)
 
-RET-CLIP, RETFound, UrFound가 안저 영상에서 추출한 특징을 하나의 ViT-B/14에 전달합니다. 세 모델의 마지막 층과 중간층 7개를 합친 10개 타깃을 학생 모델의 상대 깊이가 비슷한 블록에 배정합니다.
+이 저장소는 안저 영상에서 **상대 깊이를 맞춘 다층 지식 증류**를 구현합니다. RET-CLIP, RETFound, UrFound의 중간층 7개와 최종층 3개를 하나의 ViT-B/14에서 상대 깊이가 가장 가까운 블록에 연결합니다.
+
+학생 모델을 학습하고 [이미지 특징을 추출](../extract_features.py)할 수 있습니다. 분당서울대학교병원(SNUBH)은 안저 영상을 제공해 이 연구를 지원했습니다. 환자 개인정보 보호를 위해 임상 데이터셋과 영상 경로 목록은 공개하지 않습니다.
 
 ![논문 그림 1. 마지막 층만 사용하는 방법과 깊이를 맞춘 방법의 비교](figures/fig1-strategies.png)
 
@@ -52,26 +54,7 @@ python extract_features.py runs/joint/checkpoint.pth example.jpg --output featur
 
 위 성능 수치는 논문에 보고한 결과입니다. 학습된 학생 모델의 가중치와 별도의 다운스트림 평가 코드는 배포본에서 제외했습니다.
 
-## 감사의 글 및 라이선스
+## 코드·모델 출처와 라이선스
 
-### 연구 지원 및 의료 데이터 비공개
-
-본 연구는 **분당서울대학교병원(Seoul National University Bundang Hospital, SNUBH)**의 지원을 받아 수행했습니다. 학생 모델의 지식 증류에 필요한 안저 영상을 제공해 주신 분당서울대학교병원에 감사드립니다. 환자 개인정보 보호와 의료 데이터 보안을 위해 연구에 사용한 임상 데이터셋과 영상 경로 목록은 공개하지 않습니다.
-
-### 사전학습된 교사 모델
-
-사전학습 가중치를 제공한 세 연구팀에 감사드립니다. 본 연구에서는 세 인코더의 가중치를 고정하고 중간층 7개와 최종층 3개의 특징을 학생 모델의 학습에 사용했습니다.
-
-| 교사 모델 및 공식 코드 | 사용한 모델 | 사전학습 방식 | 원 논문 |
-|:---|:---|:---|:---|
-| [RET-CLIP](https://github.com/sStonemason/RET-CLIP) | ViT-B/16 | 망막 영상과 임상 판독문을 이용한 대조 학습 | [Du et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/652-Paper1812.html) |
-| [RETFound](https://github.com/rmaphoh/RETFound) | ViT-L/14, MEH | DINOv2 기반 자기 증류 | [Zhou et al., Nature Communications 2026](https://www.nature.com/articles/s41467-026-70077-z) |
-| [UrFound](https://github.com/yukkai/UrFound) | ViT-B/16, 멀티모달 | 지식 기반 마스킹 모델링 | [Yu et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/825-Paper1942.html) |
-
-이 저장소에서는 교사 모델의 가중치를 재배포하지 않습니다. [체크포인트 안내](training.md#teacher-checkpoints)에서 필요한 파일을 확인하고 각 프로젝트의 이용 조건에 따라 가중치를 받으세요.
-
-### 코드 출처 및 라이선스
-
-학생 인코더, Transformer projector와 학습 코드는 Sariyildiz 등이 공개한 [DUNE](https://github.com/naver/dune)(CVPR 2025)을 바탕으로 구현했습니다. 본 연구에서는 [DUNE 원본 고지문](../licenses/DUNE-ACKNOWLEDGEMENTS.txt)에 열거된 데이터셋을 학생 모델의 학습이나 평가에 사용하지 않았습니다.
-
-DUNE에서 파생된 코드에는 [NAVER의 비상업적 사용 조건](../LICENSE)이 적용됩니다. Meta의 Apache 2.0 고지가 있는 파일에는 [Apache 2.0 라이선스](../licenses/Apache-2.0.txt)가 적용됩니다. 연구 지원 기관과 모델 및 코드 출처는 [프로젝트 감사의 글](../ACKNOWLEDGEMENTS.txt)에 정리했습니다.
+- **코드** — 학생 인코더, 프로젝터와 학습 루프는 [DUNE](https://github.com/naver/dune)(Sariyildiz 외, CVPR 2025)을 바탕으로 구현했습니다. DUNE 기반 코드에는 [NAVER 비상업적 라이선스](../LICENSE)가, Meta의 Apache 2.0 고지가 있는 파일에는 [Apache 2.0 라이선스](../licenses/Apache-2.0.txt)가 적용됩니다.
+- **교사 모델** — [RET-CLIP](https://github.com/sStonemason/RET-CLIP), [RETFound](https://github.com/rmaphoh/RETFound), [UrFound](https://github.com/yukkai/UrFound)의 사전학습 가중치를 고정해 사용했습니다. 세부 모델과 원 논문은 [체크포인트 안내](training.md#teacher-checkpoints)에서, 외부 코드의 이용 조건은 [저작권 고지](../ACKNOWLEDGEMENTS.txt)에서 확인할 수 있습니다.

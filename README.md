@@ -4,7 +4,9 @@
 
 [Results](#results) · [Quick start](#quick-start) · [Training guide](docs/training.md) · [Ablations](docs/results.md#ablations) · [한국어](docs/README.ko.md)
 
-A single ViT-B/14 learns from **RET-CLIP, RETFound and UrFound**. Each teacher supplies its final features and selected intermediate features. We match each target to the nearest relative depth in the student, then train all ten heads together.
+This repository implements **depth-aligned distillation** for retinal images. A single ViT-B/14 learns from seven intermediate and three final layers of RET-CLIP, RETFound and UrFound. Each teacher layer supervises the student block closest to it in relative depth.
+
+The code supports student training and [feature extraction](extract_features.py). Seoul National University Bundang Hospital (SNUBH) supported the study by providing fundus photographs. The clinical dataset and image manifest remain confidential to protect patient privacy.
 
 ![Figure 1. Final-layer distillation compared with depth-aligned distillation](docs/figures/fig1-strategies.png)
 
@@ -24,7 +26,7 @@ Across eight retinal benchmarks, the student reached **0.9090 mean linear-probin
 
 **Where does the gain come from?** Keeping the ten teacher targets, learning rate and joint objective fixed, moving supervision from the final student block to five depth-matched blocks raised mean linear-probing AUROC from **0.8909 to 0.9090**.
 
-These are manuscript results averaged over five evaluation seeds. [Per-dataset scores, protocols and controls](docs/results.md) explain how the comparisons were made. This repository covers distillation and feature extraction. The private training collection, weights and downstream evaluation pipelines are excluded.
+These are manuscript results averaged over five evaluation seeds. [Per-dataset scores, protocols and controls](docs/results.md) explain how the comparisons were made. Model weights and downstream evaluation pipelines are excluded.
 
 ## Quick start
 
@@ -78,26 +80,7 @@ python extract_features.py runs/joint/checkpoint.pth example.jpg --output featur
 }
 ```
 
-## Acknowledgements and license
+## Code, models and licenses
 
-### Research support and data availability
-
-We thank **Seoul National University Bundang Hospital (SNUBH)** for supporting this research by providing the fundus photographs used for student distillation. To protect patient privacy and maintain medical data security, we keep the clinical dataset and its image manifest confidential. Neither is available for public download.
-
-### Pretrained teacher models
-
-We thank the authors of the following retinal foundation models for making their pretrained weights available. We froze all three encoders and used their intermediate and final features as ten distillation targets.
-
-| Teacher and source code | Variant used | Pretraining objective | Original paper |
-|:---|:---|:---|:---|
-| [RET-CLIP](https://github.com/sStonemason/RET-CLIP) | ViT-B/16 | Contrastive learning with retinal images and clinical reports | [Du et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/652-Paper1812.html) |
-| [RETFound](https://github.com/rmaphoh/RETFound) | ViT-L/14, MEH | DINOv2 self-distillation | [Zhou et al., Nature Communications 2026](https://www.nature.com/articles/s41467-026-70077-z) |
-| [UrFound](https://github.com/yukkai/UrFound) | ViT-B/16, multimodal | Knowledge-guided masked modeling | [Yu et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/825-Paper1942.html) |
-
-We do not redistribute the teacher weights. See the [checkpoint guide](docs/training.md#teacher-checkpoints) for the expected files and consult each project's terms before use.
-
-### Code attribution and license
-
-We adapted the student encoder, Transformer projectors and training framework from [DUNE](https://github.com/naver/dune) by Sariyildiz et al. (CVPR 2025). We used none of the datasets listed in the [original DUNE notices](licenses/DUNE-ACKNOWLEDGEMENTS.txt) to train or evaluate our retinal student.
-
-The DUNE-derived code retains the [NAVER non-commercial license](LICENSE). Files carrying Meta's Apache 2.0 notice retain their [Apache 2.0 license](licenses/Apache-2.0.txt). See [project acknowledgements](ACKNOWLEDGEMENTS.txt) for the full credits.
+- **Code.** We adapted the student encoder, projectors and training loop from [DUNE](https://github.com/naver/dune) (Sariyildiz et al., CVPR 2025). The [NAVER non-commercial license](LICENSE) applies to DUNE-derived code. Files with Meta’s Apache 2.0 notice retain their [Apache 2.0 license](licenses/Apache-2.0.txt).
+- **Teachers.** We used [RET-CLIP](https://github.com/sStonemason/RET-CLIP), [RETFound](https://github.com/rmaphoh/RETFound) and [UrFound](https://github.com/yukkai/UrFound) as frozen encoders. See [papers and checkpoints](docs/training.md#teacher-checkpoints) for the exact variants and [third-party notices](ACKNOWLEDGEMENTS.txt) for attribution.
