@@ -1,3 +1,11 @@
+Scope of the original DUNE notices
+----------------------------------
+This retinal distillation project adapts code from NAVER's DUNE project.
+The notices below are reproduced from DUNE. The datasets in Part 3 were
+not used to train or evaluate the retinal student. See "Acknowledgements
+and license" in README.md for this study's research support, data
+availability and pretrained teacher models.
+
 Acknowledgements:
 
 Portions of the Materials may utilize the following subcomponents or dependencies with separate copyright notices and license terms, the use of which is hereby acknowledged:

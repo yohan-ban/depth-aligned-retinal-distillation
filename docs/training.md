@@ -30,7 +30,7 @@ Obtain the original checkpoints from the authors under their respective terms. S
 
 ## Image manifest
 
-Use an authorized collection of unlabeled fundus photographs. The [CSV loader](../data/fundus.py) accepts absolute paths or paths relative to the CSV location. For example, `datasets/fundus.csv` could contain the following rows.
+The [clinical collection used in this study](../README.md#research-support-and-data-availability) and its manifest are confidential. Use your own authorized collection of unlabeled fundus photographs. The [CSV loader](../data/fundus.py) accepts absolute paths or paths relative to the CSV location. The following example uses fictional filenames.
 
 ```csv
 image_path
@@ -40,7 +40,7 @@ images/sample_003.jpg
 images/sample_004.jpg
 ```
 
-The final `FUNDUS_NVAL` rows are reserved for validation **before training shuffles the images**. For this four-row illustration set `FUNDUS_NVAL=1`. The full run used 759,584 training and 5,000 validation images from SNUBH. These images and the manifest are private. To use a new collection, arrange the rows to keep patients separate across splits and ensure both splits have readable images.
+The final `FUNDUS_NVAL` rows are reserved for validation **before training shuffles the images**. For this four-row illustration set `FUNDUS_NVAL=1`. Arrange the rows to keep patients separate across splits and ensure both splits have readable images.
 
 ## Run the main experiment
 

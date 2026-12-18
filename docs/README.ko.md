@@ -50,4 +50,30 @@ python extract_features.py runs/joint/checkpoint.pth example.jpg --output featur
 | `depth_ratio` | `global-drop` | 전체 타깃 중 손실이 가장 큰 타깃을 유지하고 나머지는 각각 50% 확률로 제외 |
 | `layergroup_tdrop` | `grouped-drop` | 같은 학생 블록에 연결된 타깃끼리 위 규칙 적용 |
 
-학습 데이터, 모델 가중치와 별도의 다운스트림 평가 코드는 배포본에서 제외했습니다. 위 성능 수치는 논문에 보고한 결과입니다. DUNE에서 파생된 코드에는 [비상업적 사용 조건](../LICENSE)이 적용됩니다.
+위 성능 수치는 논문에 보고한 결과입니다. 학습된 학생 모델의 가중치와 별도의 다운스트림 평가 코드는 배포본에서 제외했습니다.
+
+## 감사의 글 및 라이선스
+
+### 연구 지원 및 의료 데이터 비공개
+
+본 연구는 **분당서울대학교병원(Seoul National University Bundang Hospital, SNUBH)**의 지원을 받아 수행했습니다. 학생 모델의 지식 증류에 필요한 안저 영상을 제공해 주신 분당서울대학교병원에 감사드립니다. 환자 개인정보 보호와 의료 데이터 보안을 위해 연구에 사용한 임상 데이터셋과 영상 경로 목록은 공개하지 않습니다.
+
+본 연구는 정부(과학기술정보통신부)의 재원으로 한국연구재단의 지원을 받았습니다(과제번호 RS-2026-25522067).
+
+### 사전학습된 교사 모델
+
+사전학습 가중치를 제공한 세 연구팀에 감사드립니다. 본 연구에서는 세 인코더의 가중치를 고정하고 중간층 7개와 최종층 3개의 특징을 학생 모델의 학습에 사용했습니다.
+
+| 교사 모델 및 공식 코드 | 사용한 모델 | 사전학습 방식 | 원 논문 |
+|:---|:---|:---|:---|
+| [RET-CLIP](https://github.com/sStonemason/RET-CLIP) | ViT-B/16 | 망막 영상과 임상 판독문을 이용한 대조 학습 | [Du et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/652-Paper1812.html) |
+| [RETFound](https://github.com/rmaphoh/RETFound) | ViT-L/14, MEH | DINOv2 기반 자기 증류 | [Zhou et al., Nature Communications 2026](https://www.nature.com/articles/s41467-026-70077-z) |
+| [UrFound](https://github.com/yukkai/UrFound) | ViT-B/16, 멀티모달 | 지식 기반 마스킹 모델링 | [Yu et al., MICCAI 2024](https://papers.miccai.org/miccai-2024/825-Paper1942.html) |
+
+이 저장소에서는 교사 모델의 가중치를 재배포하지 않습니다. [체크포인트 안내](training.md#teacher-checkpoints)에서 필요한 파일을 확인하고 각 프로젝트의 이용 조건에 따라 가중치를 받으세요.
+
+### 코드 출처 및 라이선스
+
+학생 인코더, Transformer projector와 학습 코드는 Sariyildiz 등이 공개한 [DUNE](https://github.com/naver/dune)(CVPR 2025)을 바탕으로 구현했습니다. [DUNE 원본 고지문](../ACKNOWLEDGEMENTS.txt)에 열거된 데이터셋은 DUNE 프로젝트에 관한 기록입니다. 본 연구에서는 해당 데이터셋을 학생 모델의 학습이나 평가에 사용하지 않았습니다.
+
+DUNE에서 파생된 코드에는 [NAVER의 비상업적 사용 조건](../LICENSE)이 적용됩니다. Meta의 Apache 2.0 고지가 있는 파일에는 [Apache 2.0 라이선스](../licenses/Apache-2.0.txt)가 적용됩니다.
