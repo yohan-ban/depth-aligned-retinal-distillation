@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 432" width="1120" height="432" role="img" aria-labelledby="title desc">
+<title id="title">Depth-aligned supervision of a ViT-B/14 student</title>
+<desc id="desc">Read each column downwards. RET-CLIP layers 7, 9, 10 and 12, RETFound layers 17, 19, 21 and 24, and UrFound layers 11 and 12 guide five student blocks. All ten targets are active.</desc>
+<rect width="1120" height="432" fill="#0d1c2d" rx="18"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="48" text-anchor="start" font-size="30" font-weight="700" fill="#f8fbff">Depth-aligned supervision</text>
+<text x="714" y="46" text-anchor="start" font-size="18" font-weight="400" fill="#c1d2e6">3 teachers   /   10 targets   /   1 student</text>
+<rect x="40" y="72" width="1040" height="1" rx="0" fill="#33475b"/>
+<rect x="293" y="91" width="132" height="304" rx="12" fill="#152b41"/>
+<path d="M359 134 V325" stroke="#7790a7" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M353 315 l6 7 6 -7" stroke="#aec2d7" stroke-width="2" fill="none"/>
+<rect x="448" y="91" width="132" height="304" rx="12" fill="#152b41"/>
+<path d="M514 190 V325" stroke="#7790a7" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M508 315 l6 7 6 -7" stroke="#aec2d7" stroke-width="2" fill="none"/>
+<rect x="603" y="91" width="132" height="304" rx="12" fill="#152b41"/>
+<path d="M669 190 V325" stroke="#7790a7" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M663 315 l6 7 6 -7" stroke="#aec2d7" stroke-width="2" fill="none"/>
+<rect x="758" y="91" width="132" height="304" rx="12" fill="#152b41"/>
+<path d="M824 190 V325" stroke="#7790a7" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M818 315 l6 7 6 -7" stroke="#aec2d7" stroke-width="2" fill="none"/>
+<rect x="913" y="91" width="132" height="304" rx="12" fill="#152b41"/>
+<path d="M979 134 V325" stroke="#7790a7" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M973 315 l6 7 6 -7" stroke="#aec2d7" stroke-width="2" fill="none"/>
+<text x="40" y="121" text-anchor="start" font-size="23" font-weight="700" fill="#6ce2cb">RET-CLIP</text>
+<text x="40" y="144" text-anchor="start" font-size="16" font-weight="400" fill="#becfe1">ViT-B/16   ·   12 layers</text>
+<rect x="306" y="99" width="106" height="46" rx="9" fill="#6ce2cb"/>
+<text x="359" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L7</text>
+<rect x="461" y="99" width="106" height="46" rx="9" fill="#6ce2cb"/>
+<text x="514" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L9</text>
+<rect x="616" y="99" width="106" height="46" rx="9" fill="#6ce2cb"/>
+<text x="669" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L10</text>
+<rect x="926" y="99" width="106" height="46" rx="9" fill="#6ce2cb"/>
+<text x="979" y="129" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L12</text>
+<text x="40" y="189" text-anchor="start" font-size="23" font-weight="700" fill="#ffbd80">RETFound</text>
+<text x="40" y="212" text-anchor="start" font-size="16" font-weight="400" fill="#becfe1">ViT-L/14   ·   24 layers</text>
+<rect x="461" y="167" width="106" height="46" rx="9" fill="#ffbd80"/>
+<text x="514" y="197" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L17</text>
+<rect x="616" y="167" width="106" height="46" rx="9" fill="#ffbd80"/>
+<text x="669" y="197" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L19</text>
+<rect x="771" y="167" width="106" height="46" rx="9" fill="#ffbd80"/>
+<text x="824" y="197" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L21</text>
+<rect x="926" y="167" width="106" height="46" rx="9" fill="#ffbd80"/>
+<text x="979" y="197" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L24</text>
+<text x="40" y="257" text-anchor="start" font-size="23" font-weight="700" fill="#bcaaff">UrFound</text>
+<text x="40" y="280" text-anchor="start" font-size="16" font-weight="400" fill="#becfe1">ViT-B/16   ·   12 layers</text>
+<rect x="771" y="235" width="106" height="46" rx="9" fill="#bcaaff"/>
+<text x="824" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L11</text>
+<rect x="926" y="235" width="106" height="46" rx="9" fill="#bcaaff"/>
+<text x="979" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">L12</text>
+<text x="40" y="363" text-anchor="start" font-size="23" font-weight="700" fill="#f8fbff">Student</text>
+<text x="40" y="386" text-anchor="start" font-size="16" font-weight="400" fill="#becfe1">ViT-B/14   ·   12 blocks</text>
+<rect x="306" y="341" width="106" height="46" rx="9" fill="#f8fbff"/>
+<text x="359" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">Block 7</text>
+<rect x="461" y="341" width="106" height="46" rx="9" fill="#f8fbff"/>
+<text x="514" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">Block 9</text>
+<rect x="616" y="341" width="106" height="46" rx="9" fill="#f8fbff"/>
+<text x="669" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">Block 10</text>
+<rect x="771" y="341" width="106" height="46" rx="9" fill="#f8fbff"/>
+<text x="824" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">Block 11</text>
+<rect x="926" y="341" width="106" height="46" rx="9" fill="#f8fbff"/>
+<text x="979" y="371" text-anchor="middle" font-size="19" font-weight="700" fill="#0d1c2d">Block 12</text>
+<rect x="40" y="302" width="207" height="1" rx="0" fill="#52687d"/>
+</g>
+</svg>
